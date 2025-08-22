@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit & Number Analyzer</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        h1 {
+            color: #2c7744;
+            text-align: center;
+            border-bottom: 3px solid #f08080;
+            padding-bottom: 10px;
+        }
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .section {
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            border-left: 4px solid #2c7744;
+        }
+        .section h2 {
+            color: #2c7744;
+            margin-top: 0;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: 600;
+            color: #444;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #2c7744;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #225d35;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #e9f7ef;
+            border-radius: 8px;
+            border-left: 4px solid #2c7744;
+        }
+        .fruit-input {
+            margin-bottom: 10px;
+        }
+        .fruits-container {
+            display: none;
+        }
+        .summary {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #e9f7ef;
+            border-radius: 8px;
+            border: 2px solid #2c7744;
+        }
+        .fruit-icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        .reset-btn {
+            background-color: #f08080;
+            margin-left: 10px;
+        }
+        .reset-btn:hover {
+            background-color: #e57373;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍎 Fruit & Number Analyzer 🍌</h1>
+        
+        <div id="step1" class="section">
+            <h2>Step 1: Basic Information</h2>
+            <label for="name">What's your name?</label>
+            <input type="text" id="name" placeholder="Enter your name">
+            
+            <label for="number">Enter a number:</label>
+            <input type="number" id="number" placeholder="Enter any number" step="any">
+            
+            <button id="step1Btn">Continue →</button>
+        </div>
+        
+        <div id="step2" class="section" style="display: none;">
+            <h2>Step 2: Sentence Analysis</h2>
+            <label for="sentence">Enter a short sentence:</label>
+            <textarea id="sentence" rows="3" placeholder="Type a sentence here..."></textarea>
+            
+            <button id="step2Btn">Continue →</button>
+        </div>
+        
+        <div id="step3" class="section" style="display: none;">
+            <h2>Step 3: Favorite Fruits</h2>
+            <p>Enter your 3 favorite fruits:</p>
+            
+            <div class="fruit-input">
+                <label for="fruit1"><span class="fruit-icon">🍎</span>Fruit #1</label>
+                <input type="text" id="fruit1" placeholder="Enter your first favorite fruit">
+            </div>
+            
+            <div class="fruit-input">
+                <label for="fruit2"><span class="fruit-icon">🍌</span>Fruit #2</label>
+                <input type="text" id="fruit2" placeholder="Enter your second favorite fruit">
+            </div>
+            
+            <div class="fruit-input">
+                <label for="fruit3"><span class="fruit-icon">🍊</span>Fruit #3</label>
+                <input type="text" id="fruit3" placeholder="Enter your third favorite fruit">
+            </div>
+            
+            <button id="analyzeBtn">Analyze My Data 🚀</button>
+        </div>
+        
+        <div id="results" class="section" style="display: none;">
+            <h2>Analysis Results</h2>
+            
+            <div class="result">
+                <h3>🔢 Arithmetic Calculations</h3>
+                <p><strong>Base Number:</strong> <span id="baseNum"></span></p>
+                <p><strong>Sum:</strong> <span id="sum"></span></p>
+                <p><strong>Difference:</strong> <span id="difference"></span></p>
+                <p><strong>Product:</strong> <span id="product"></span></p>
+                <p><strong>Quotient:</strong> <span id="quotient"></span></p>
+            </div>
+            
+            <div class="result">
+                <h3>🔤 String Conversions</h3>
+                <p><strong>Original:</strong> <span id="originalSentence"></span></p>
+                <p><strong>Uppercase:</strong> <span id="upperSentence"></span></p>
+                <p><strong>Lowercase:</strong> <span id="lowerSentence"></span></p>
+            </div>
+            
+            <div class="result">
+                <h3>✅ Positive/Negative Check</h3>
+                <p><strong>If Statement:</strong> <span id="ifStatement"></span></p>
+                <p><strong>Ternary Operator:</strong> <span id="ternary"></span></p>
+            </div>
+            
+            <div class="result">
+                <h3>🔄 Loop Results</h3>
+                <p><strong>For Loop (1 to your number):</strong> <span id="forLoop"></span></p>
+                <p><strong>While Loop (countdown from 5):</strong> <span id="whileLoop"></span></p>
+            </div>
+            
+            <div class="result">
+                <h3>🍎 Favorite Fruits</h3>
+                <p><strong>Greeting:</strong> <span id="greeting"></span></p>
+                <p><strong>Your Favorite Fruits:</strong> <span id="fruitList"></span></p>
+            </div>
+            
+            <div class="summary">
+                <h3>📊 Final Summary</h3>
+                <p><strong>Name:</strong> <span id="summaryName"></span></p>
+                <p><strong>Favorite Number:</strong> <span id="summaryNumber"></span></p>
+                <p><strong>Favorite Fruits:</strong> <span id="summaryFruits"></span></p>
+            </div>
+            
+            <button id="resetBtn" class="reset-btn">Start Over 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        // Constants
+        const BASE_NUMBER = 10;
+        
+        // DOM Elements
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        const results = document.getElementById('results');
+        
+        const step1Btn = document.getElementById('step1Btn');
+        const step2Btn = document.getElementById('step2Btn');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        
+        // Event Listeners
+        step1Btn.addEventListener('click', goToStep2);
+        step2Btn.addEventListener('click', goToStep3);
+        analyzeBtn.addEventListener('click', showResults);
+        resetBtn.addEventListener('click', resetAnalyzer);
+        
+        // Store user data
+        let userData = {
+            name: '',
+            number: 0,
+            sentence: '',
+            fruits: []
+        };
+        
+        // Functions
+        function goToStep2() {
+            const name = document.getElementById('name').value.trim();
+            const numberStr = document.getElementById('number').value.trim();
+            
+            if (name === '') {
+                alert('Please enter your name!');
+                return;
+            }
+            
+            if (numberStr === '' || isNaN(parseFloat(numberStr))) {
+                alert('Please enter a valid number!');
+                return;
+            }
+            
+            userData.name = name;
+            userData.number = parseFloat(numberStr);
+            
+            step1.style.display = 'none';
+            step2.style.display = 'block';
+        }
+        
+        function goToStep3() {
+            const sentence = document.getElementById('sentence').value.trim();
+            
+            if (sentence === '') {
+                alert('Please enter a sentence!');
+                return;
+            }
+            
+            userData.sentence = sentence;
+            step2.style.display = 'none';
+            step3.style.display = 'block';
+        }
+        
+        function showResults() {
+            const fruit1 = document.getElementById('fruit1').value.trim();
+            const fruit2 = document.getElementById('fruit2').value.trim();
+            const fruit3 = document.getElementById('fruit3').value.trim();
+            
+            if (fruit1 === '' || fruit2 === '' || fruit3 === '') {
+                alert('Please enter all three favorite fruits!');
+                return;
+            }
+            
+            userData.fruits = [fruit1, fruit2, fruit3];
+            
+            // Perform calculations
+            const sum = BASE_NUMBER + userData.number;
+            const difference = BASE_NUMBER - userData.number;
+            const product = BASE_NUMBER * userData.number;
+            const quotient = userData.number !== 0 ? (BASE_NUMBER / userData.number).toFixed(2) : "Cannot divide by zero";
+            
+            // String conversions
+            const upperSentence = userData.sentence.toUpperCase();
+            const lowerSentence = userData.sentence.toLowerCase();
+            
+            // If statement check
+            let ifStatementResult;
+            if (userData.number > 0) {
+                ifStatementResult = `${userData.number} is positive`;
+            } else if (userData.number < 0) {
+                ifStatementResult = `${userData.number} is negative`;
+            } else {
+                ifStatementResult = `${userData.number} is zero`;
+            }
+            
+            // Ternary operator check
+            const ternaryResult = userData.number > 0 ? 
+                `${userData.number} is positive` : 
+                userData.number < 0 ? 
+                `${userData.number} is negative` : 
+                `${userData.number} is zero`;
+            
+            // For loop (1 to user's number)
+            let forLoopResult = '';
+            if (userData.number >= 1) {
+                for (let i = 1; i <= Math.floor(userData.number); i++) {
+                    forLoopResult += i + ' ';
+                }
+            } else if (userData.number <= -1) {
+                for (let i = -1; i >= Math.ceil(userData.number); i--) {
+                    forLoopResult += i + ' ';
+                }
+            } else {
+                forLoopResult = 'Your number is 0 or not in range for this loop.';
+            }
+            
+            // While loop (countdown from 5)
+            let whileLoopResult = '';
+            let count = 5;
+            while (count > 0) {
+                whileLoopResult += count + ' ';
+                count--;
+            }
+            whileLoopResult += 'Liftoff!';
+            
+            // Function call (greet user)
+            function greetUser(name) {
+                return `Hello, ${name}! Welcome to the Fruit & Number Analyzer.`;
+            }
+            const greeting = greetUser(userData.name);
+            
+            // Display results
+            document.getElementById('baseNum').textContent = BASE_NUMBER;
+            document.getElementById('sum').textContent = sum;
+            document.getElementById('difference').textContent = difference;
+            document.getElementById('product').textContent = product;
+            document.getElementById('quotient').textContent = quotient;
+            
+            document.getElementById('originalSentence').textContent = userData.sentence;
+            document.getElementById('upperSentence').textContent = upperSentence;
+            document.getElementById('lowerSentence').textContent = lowerSentence;
+            
+            document.getElementById('ifStatement').textContent = ifStatementResult;
+            document.getElementById('ternary').textContent = ternaryResult;
+            
+            document.getElementById('forLoop').textContent = forLoopResult;
+            document.getElementById('whileLoop').textContent = whileLoopResult;
+            
+            document.getElementById('greeting').textContent = greeting;
+            document.getElementById('fruitList').textContent = userData.fruits.join(', ');
+            
+            // Show summary
+            document.getElementById('summaryName').textContent = userData.name;
+            document.getElementById('summaryNumber').textContent = userData.number;
+            document.getElementById('summaryFruits').textContent = userData.fruits.join(', ');
+            document.querySelector('.summary').style.display = 'block';
+            
+            // Show results section
+            step3.style.display = 'none';
+            results.style.display = 'block';
+        }
+        
+        function resetAnalyzer() {
+            // Reset form fields
+            document.getElementById('name').value = '';
+            document.getElementById('number').value = '';
+            document.getElementById('sentence').value = '';
+            document.getElementById('fruit1').value = '';
+            document.getElementById('fruit2').value = '';
+            document.getElementById('fruit3').value = '';
+            
+            // Reset display
+            results.style.display = 'none';
+            step1.style.display = 'block';
+            
+            // Reset user data
+            userData = {
+                name: '',
+                number: 0,
+                sentence: '',
+                fruits: []
+            };
+        }
+    </script>
+</body>
+</html>
